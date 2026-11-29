@@ -14,6 +14,10 @@ import {
   createSpotifyRequestScope,
   isSpotifySnapshotUnconfirmed,
 } from "./spotify-session";
+import {
+  getSpotifyPrimaryStatusMessageKey,
+  getSpotifySearchStatusMessageKey,
+} from "./spotify-status";
 import type { AppConfig } from "@/config";
 import { containPassengerFocus } from "./passenger-focus";
 import {
@@ -3538,12 +3542,13 @@ function PersonalSpotifyMusicView({
   };
 
   const isMusicUnavailable = status?.state === "disabled";
-  const message = isMusicUnavailable
-    ? t.musicUnavailableDescription
-    : status?.state === "driver-setup-required" || status?.state === "not-connected"
-      ? t.musicGettingReadyDescription
-      : null;
   const playback = status?.state === "ready" ? status.playback : null;
+  const messageKey = getSpotifyPrimaryStatusMessageKey(status?.state);
+  const message = messageKey ? t[messageKey] : null;
+  const searchStatusMessageKey = getSpotifySearchStatusMessageKey(
+    status?.state,
+    playback?.hasActiveDevice,
+  );
   const liveProgressMs = useInterpolatedSpotifyProgress(
     playback?.track?.progressMs,
     playback?.track?.durationMs,
@@ -3571,6 +3576,17 @@ function PersonalSpotifyMusicView({
             {isMusicUnavailable ? t.musicUnavailableTitle : t.musicGettingReady}
           </p>
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/60">{message}</p>
+          {!isMusicUnavailable && (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => void refresh()}
+              className="passenger-music-refresh mt-5 inline-flex min-h-12 items-center gap-2 rounded-full border border-white/15 px-5 font-semibold text-white/75 disabled:opacity-45"
+            >
+              <RefreshCw className="h-4 w-4" />
+              {t.spotifyRefresh}
+            </button>
+          )}
         </section>
       ) : playback ? (
         <section className="passenger-music-playback passenger-music-now-playing passenger-music-now-playing-ready relative flex min-h-[286px] items-center gap-6 overflow-hidden rounded-[28px] border border-white/10 bg-gradient-to-br from-white/[0.075] via-white/[0.04] to-[#E6CE20]/[0.13] p-7 text-left">
@@ -3803,6 +3819,11 @@ function PersonalSpotifyMusicView({
               <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">
                 {t.searchResults}
               </p>
+              {searchStatusMessageKey ? (
+                <p className="mb-2 text-sm leading-relaxed text-white/60" role="status">
+                  {t[searchStatusMessageKey]}
+                </p>
+              ) : null}
               <div className="passenger-music-results overflow-y-auto rounded-2xl border border-white/10">
                 {results.map((track) => (
                   <button
