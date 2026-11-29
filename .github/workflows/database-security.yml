@@ -48,7 +48,7 @@ jobs:
       - name: Apply access-boundary migration
         env:
           PGPASSWORD: postgres
-        run: psql -h localhost -U postgres -d streex_security_test -v ON_ERROR_STOP=1 -f supabase/migrations/20261020203512_restrict_sensitive_table_api_access.sql
+        run: psql -h localhost -U postgres -d streex_security_test -v ON_ERROR_STOP=1 -f supabase/migrations/20261129205829_restrict_sensitive_table_api_access.sql
 
       - name: Test operational-table access boundary
         env:
