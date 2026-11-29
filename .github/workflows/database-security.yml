@@ -50,6 +50,11 @@ jobs:
           PGPASSWORD: postgres
         run: psql -h localhost -U postgres -d streex_security_test -v ON_ERROR_STOP=1 -f supabase/migrations/20261129205829_restrict_sensitive_table_api_access.sql
 
+      - name: Apply Storage lifecycle migration
+        env:
+          PGPASSWORD: postgres
+        run: psql -h localhost -U postgres -d streex_security_test -v ON_ERROR_STOP=1 -f supabase/migrations/20261129234107_restrict_storage_lifecycle_access.sql
+
       - name: Test operational-table access boundary
         env:
           PGPASSWORD: postgres
