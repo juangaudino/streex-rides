@@ -43,3 +43,12 @@ La cookie de pairing de Passenger y el payload firmado tienen **30 días** desde
 4. **Validación real:** en un momento oportuno, con el auto detenido, medir búsqueda/selección, Play/Pause/Next, final de canción/repeat, segundo track y recuperación de conectividad. No borrar storage, reiniciar Analytics o reemparejar como prueba rutinaria.
 
 Ninguna propuesta anterior ha sido implementada por este diagnóstico. No se alteran esquema, credenciales, pairing, datos, Admin, Rides, temas ni producción. Después de definir el alcance correctivo, continúa la medición de fluidez real y la revisión de exactitud de Analytics según el orden acordado.
+
+## Seguimiento — mensajes de estado, 2026-11-29
+
+Se aplicó localmente la primera corrección de bajo riesgo: la UI separa pairing de tablet requerido, Spotify no conectado y ausencia de dispositivo activo; cuando la búsqueda no puede reproducirse por falta de dispositivo, muestra una instrucción localizada junto a los resultados. No modifica pairing, tokens, polling ni comandos de reproducción. El texto original de arriba conserva el estado al momento de la auditoría; esta sección registra el avance posterior.
+
+- Archivos: `src/features/passenger/spotify-status.ts`, `src/features/passenger/PassengerConsole.tsx`, `tests/passenger-music-status.test.mjs`.
+- Evidencia local: 33 tests / 1.157 assertions con preload de red bloqueada; Prettier, `git diff --check` y transpilación Bun del TSX pasan.
+- Typecheck, ESLint y build Vite se iniciaron pero no emitieron salida durante la sesión y se interrumpieron; no se consideran validados. No se publicó este cambio ni se verificó visualmente en la tablet.
+- Siguiente validación para esta corrección: CI completo antes de integración, y luego QA estacionado en la tablet. La evaluación de dispositivo restringido y timeout de refresh continúa separada; no se infiere que esos riesgos sintéticos hayan ocurrido en producción.
