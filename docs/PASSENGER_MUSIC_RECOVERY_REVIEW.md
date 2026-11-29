@@ -50,5 +50,6 @@ Se aplicó localmente la primera corrección de bajo riesgo: la UI separa pairin
 
 - Archivos: `src/features/passenger/spotify-status.ts`, `src/features/passenger/PassengerConsole.tsx`, `tests/passenger-music-status.test.mjs`.
 - Evidencia local: 33 tests / 1.157 assertions con preload de red bloqueada; Prettier, `git diff --check` y transpilación Bun del TSX pasan.
-- Typecheck, ESLint y build Vite se iniciaron pero no emitieron salida durante la sesión y se interrumpieron; no se consideran validados. No se publicó este cambio ni se verificó visualmente en la tablet.
-- Siguiente validación para esta corrección: CI completo antes de integración, y luego QA estacionado en la tablet. La evaluación de dispositivo restringido y timeout de refresh continúa separada; no se infiere que esos riesgos sintéticos hayan ocurrido en producción.
+- Typecheck, ESLint y build Vite se iniciaron localmente pero no emitieron salida y se interrumpieron; no se consideran validados localmente. El PR #1 pasó GitHub Actions Quality (typecheck, lint, tests y build) y Database Security, y se integró a `main` como `b42c9da`.
+- Vercel Production `dpl_BuXYhneBUKZaLdoq8MfW3nF954eZ` quedó `READY`; `/passenger` respondió 200 y su bundle contiene las tres cadenas verificadas en inglés. No hubo QA visual/funcional en tablet real.
+- Próxima validación para esta corrección: QA estacionado en la tablet. La evaluación de dispositivo restringido y timeout de refresh continúa separada; no se infiere que esos riesgos sintéticos hayan ocurrido en producción.
