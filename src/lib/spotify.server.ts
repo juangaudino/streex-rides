@@ -168,7 +168,7 @@ export async function exchangeSpotifyCode(code: string, state: string) {
 export async function refreshSpotifyAccessToken(encryptedRefreshToken: string) {
   assertSpotifyPersonalIntegrationEnabled();
   const { clientId, clientSecret } = getSpotifyConfig();
-  const response = await fetch("https://accounts.spotify.com/api/token", {
+  const response = await spotifyFetch("https://accounts.spotify.com/api/token", {
     method: "POST",
     headers: {
       Authorization: `Basic ${Buffer.from(`${clientId}:${clientSecret}`).toString("base64")}`,
